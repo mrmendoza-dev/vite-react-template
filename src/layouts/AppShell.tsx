@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
 import { Outlet } from "react-router-dom";
-import { Toaster } from "sonner";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
+import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
 const ShellLayout = () => {
@@ -32,31 +31,17 @@ const ShellLayout = () => {
   );
 };
 
-export const AppShell = () => {
-  const { sidebarOpen, setSidebarOpen } = useApplicationContext();
+// The sidebar component saves its open state in this cookie.
+const isSidebarOpen = () => document.cookie.includes("sidebar_state=true");
 
-  return (
-    <div className="h-full w-full overflow-hidden">
-      <SidebarProvider
-        className="w-full"
-        open={sidebarOpen}
-        onOpenChange={setSidebarOpen}
-        style={
-          {
-            "--sidebar-width": "10rem",
-          } as CSSProperties
-        }
-      >
-        <ShellLayout />
-      </SidebarProvider>
-      <Toaster
-        className="Toaster-style"
-        position="top-right"
-        offset={{
-          top: 120,
-          right: 20,
-        }}
-      />
-    </div>
-  );
-};
+export const AppShell = () => (
+  <div className="h-full w-full overflow-hidden">
+    <SidebarProvider
+      defaultOpen={isSidebarOpen()}
+      style={{ "--sidebar-width": "10rem" } as CSSProperties}
+    >
+      <ShellLayout />
+    </SidebarProvider>
+    <Toaster position="top-right" offset={{ top: 64, right: 20 }} />
+  </div>
+);

@@ -20,7 +20,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
 import { cn } from "@/lib/utils";
 
 // Grouped menu items
@@ -53,15 +52,9 @@ const menuGroups = [
 ];
 
 export const AppSidebar = ({ className }: { className?: string }) => {
-  const { setSidebarOpen } = useApplicationContext();
   const { isMobile, setOpenMobile } = useSidebar();
 
-  const handleClick = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-      setSidebarOpen(false);
-    }
-  };
+  const closeOnMobile = () => setOpenMobile(false);
 
   return (
     <Sidebar
@@ -81,7 +74,7 @@ export const AppSidebar = ({ className }: { className?: string }) => {
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
-                      render={<Link to={item.url} onClick={handleClick} />}
+                      render={<Link to={item.url} onClick={closeOnMobile} />}
                     >
                       <item.icon />
                       <span>{item.title}</span>
