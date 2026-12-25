@@ -21,7 +21,7 @@ bun run dev
 Then:
 
 1. Set the name and description in `src/config/site.ts`.
-2. Replace `public/favicon/` and `public/images/logo.png`.
+2. Replace `public/favicon/` and `public/images/logo.png`, and delete `public/sw.js`. It only cleans up after the old demo site.
 3. Look through `src/features/examples`, then copy it or delete it. [AGENTS.md](AGENTS.md) says how, and where everything goes.
 
 ## Scripts
@@ -61,7 +61,7 @@ Everything has a default. To change one, copy `.env.example` to `.env`.
 
 ## Recipes
 
-**Offline and installable (PWA):** run `bun add -d vite-plugin-pwa@latest`, then add this to `plugins` in `vite.config.ts`. `prompt` lets people choose when to reload.
+**Offline and installable (PWA):** delete `public/sw.js` if it's still there, run `bun add -d vite-plugin-pwa@latest`, then add this to `plugins` in `vite.config.ts`. `prompt` lets people choose when to reload.
 
 ```ts
 // import { VitePWA } from "vite-plugin-pwa";

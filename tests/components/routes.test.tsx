@@ -25,9 +25,9 @@ it("moves between pages and marks the current one", async () => {
 
   await userEvent.click(nav.getByRole("link", { name: "Chat" }));
 
-  expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
-    "Chat",
-  );
+  expect(
+    await screen.findByRole("heading", { level: 1, name: "Chat" }),
+  ).toBeInTheDocument();
   expect(nav.getByRole("link", { name: "Chat" })).toHaveAttribute(
     "aria-current",
     "page",
