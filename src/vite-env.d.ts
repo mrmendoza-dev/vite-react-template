@@ -1,8 +1,7 @@
 /// <reference types="vite/client" />
-/// <reference types="vite-plugin-pwa/client" />
 
 interface ImportMetaEnv {
-  /** Elysia base URL (e.g. `http://localhost:3030`). See README. */
+  /** API origin, only when it differs from the site. See .env.example. */
   readonly VITE_API_URL?: string;
 }
 
