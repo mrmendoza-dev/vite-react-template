@@ -1,11 +1,24 @@
-
-
 # README Changelog
+
 Log of major changes to integrate into previous projects building with this template
+
+## v3.0.0
+
+A leaner base with safer defaults (December 2026). To bring an older project up to date, start with the first four.
+
+- **Vite 8.4.6**: 8.0.x lets anyone who can reach the dev server run code (CVE-2026-140097). The dev server now listens on your machine only. Use `dev:host` for phone testing.
+- **Global CSS** lives in `@layer base`. Outside a layer it beat the theme and every Tailwind class.
+- **API defaults**: no other origins unless `CORS_ORIGIN` is set, `127.0.0.1` unless `HOST` is set, and no raw error messages in responses. `server/env.ts` reads every setting.
+- **Error screens** work outside the router, and page errors keep the navigation on screen.
+- **Deploys**: `netlify.toml` replaces `public/_redirects`, and tabs left open across a deploy reload once.
+- **Scripts**: `dev` runs the site and the API, `start` runs the API in production, and `test` runs once. `db:push` and `db:studio` are gone.
+- **Example feature** in `src/features/examples`, with `unwrap()` for API errors.
+- **`AGENTS.md`** for Claude Code and Codex, and `src/config/site.ts` for the app's name.
+- **Removed**: the PWA, `framer-motion`, `ApplicationContext`, and components, hooks and helpers that nothing used. Every shadcn component stays.
 
 ## v2.0.0
 
-Stack alignment with [REPO-MODERNIZATION.md](./REPO-MODERNIZATION.md) (April 2026). Summary of what this generation of the template targets versus legacy Node / React 18 / ESLint-era setups:
+Stack alignment (April 2026). Summary of what this generation of the template targets versus legacy Node / React 18 / ESLint-era setups:
 
 - **Bun 1.3+** — Runtime and package manager; TypeScript and JSX as first-class paths; scripts and local tooling default to Bun.
 - **React 19 and Vite 8** — Current frontend baseline (native `ref` prop, fast HMR and builds on Vite 8 / Rolldown-oriented pipeline).
@@ -30,11 +43,11 @@ Incremental polish on the v2 stack: data layer and client state are exercised en
 - **TanStack Query** — Home (and future pages) use shared `QueryClient` + `useQuery` against Eden (`api.api.health`, `api.api.examples`) for live server-backed UI.
 - **Routing** — `createBrowserRouter` / `RouterProvider` with `src/Router.tsx`, `export const appRoutes` for tests, `src/layouts/AppShell.tsx` + `<Outlet />`, route-level `lazy` for secondary pages, and `errorElement` for branch errors; Vite dev proxy for `/api` with `SERVER_PORT` / optional `VITE_API_URL` (no hardcoded API port in the client).
 
-
 ## v1.1.0
+
 - Added README-Changelog.md
 - Added boilerplate/
-    - In Progress
+  - In Progress
 - Added tests/ for testing with Vitest
 
 ## v1.0.0

@@ -11,7 +11,8 @@ dist-ssr
 coverage
 
 # Environment & secrets
-.env
+.env*
+!.env.example
 *.local
 
 # Logs

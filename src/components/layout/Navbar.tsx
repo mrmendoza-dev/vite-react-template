@@ -1,27 +1,18 @@
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
-import { cn } from "@/lib/utils";
+import { site } from "@/config/site";
 
 export const Navbar = ({ className }: { className?: string }) => {
-  const { sidebarOpen, setSidebarOpen } = useApplicationContext();
-
   return (
-    <nav className={cn("", className)}>
+    <header className={className}>
       <div className="flex justify-between h-full items-center gap-4">
         <div className="flex items-center gap-2">
-          <SidebarTrigger
-            className="text-foreground p-4"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          />
-          <Link
-            to="/"
-            className="flex items-center justify-between gap-2 logo-test"
-          >
-            <img src="/images/logo.png" className="h-8" alt="App Logo" />
-            <span className="self-center text-base sm:text-lg font-semibold whitespace-nowrap dark:text-white text-black">
-              AppName
+          <SidebarTrigger className="text-foreground p-4" />
+          <Link to="/" className="flex items-center justify-between gap-2">
+            <img src="/images/logo.png" className="h-8" alt="" />
+            <span className="self-center text-base sm:text-lg font-semibold whitespace-nowrap">
+              {site.name}
             </span>
           </Link>
         </div>
@@ -29,6 +20,6 @@ export const Navbar = ({ className }: { className?: string }) => {
           <ThemeToggle />
         </div>
       </div>
-    </nav>
+    </header>
   );
 };

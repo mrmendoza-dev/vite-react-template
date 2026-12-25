@@ -1,5 +1,11 @@
-import { Home, MessageCircle, Settings, User } from "lucide-react";
-import { Link } from "react-router-dom";
+import {
+  Home,
+  type LucideIcon,
+  MessageCircle,
+  Settings,
+  User,
+} from "lucide-react";
+import { NavLink, useMatch } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
@@ -20,11 +26,12 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
 import { cn } from "@/lib/utils";
 
-// Grouped menu items
-const menuGroups = [
+type NavItemProps = { title: string; url: string; icon: LucideIcon };
+
+// Add your pages here, and their routes in src/Router.tsx.
+const menuGroups: { label: string; items: NavItemProps[] }[] = [
   {
     label: "Core",
     items: [
@@ -52,16 +59,33 @@ const menuGroups = [
   },
 ];
 
-export const AppSidebar = ({ className }: { className?: string }) => {
-  const { setSidebarOpen } = useApplicationContext();
-  const { isMobile, setOpenMobile } = useSidebar();
+const NavItem = ({ title, url, icon: Icon }: NavItemProps) => {
+  const { setOpenMobile } = useSidebar();
+  const isActive = useMatch({ path: url, end: url === "/" }) !== null;
 
-  const handleClick = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-      setSidebarOpen(false);
-    }
-  };
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        isActive={isActive}
+        tooltip={title}
+        // NavLink adds aria-current="page" when it matches.
+        render={
+          <NavLink
+            to={url}
+            end={url === "/"}
+            onClick={() => setOpenMobile(false)}
+          />
+        }
+      >
+        <Icon />
+        <span>{title}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  );
+};
+
+export const AppSidebar = ({ className }: { className?: string }) => {
+  const { isMobile } = useSidebar();
 
   return (
     <Sidebar
@@ -70,28 +94,23 @@ export const AppSidebar = ({ className }: { className?: string }) => {
       collapsible={isMobile ? "offcanvas" : "icon"}
     >
       <SidebarContent className="w-full overflow-x-hidden">
-        {menuGroups.map((group) => (
-          <SidebarGroup key={group.label} className="py-1">
-            <SidebarGroupLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
-              {group.label}
-            </SidebarGroupLabel>
+        <nav aria-label="Main">
+          {menuGroups.map((group) => (
+            <SidebarGroup key={group.label} className="py-1">
+              <SidebarGroupLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
+                {group.label}
+              </SidebarGroupLabel>
 
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {group.items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton
-                      render={<Link to={item.url} onClick={handleClick} />}
-                    >
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {group.items.map((item) => (
+                    <NavItem key={item.url} {...item} />
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+        </nav>
 
         <SidebarFooter className="mt-auto pb-4">
           <Dialog>

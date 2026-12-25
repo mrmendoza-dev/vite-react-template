@@ -1,16 +1,19 @@
 import type { CSSProperties } from "react";
 import { Outlet } from "react-router-dom";
-import { Toaster } from "sonner";
-import { ErrorBoundary } from "@/components/feedback/ErrorBoundary";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { useApplicationContext } from "@/contexts/ApplicationContext";
-import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner";
 
 const ShellLayout = () => {
   return (
-    <div className="min-h-dvh h-[100dvh] w-[100dvw] flex flex-col">
+    <div className="flex h-dvh w-full flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       <Navbar className="flex-shrink-0 bg-background border-b backdrop-blur-sm z-50 px-4 py-2" />
 
       <div className="flex-1 flex flex-row min-h-0">
@@ -19,47 +22,26 @@ const ShellLayout = () => {
         <main
           id="main-content"
           tabIndex={-1}
-          className={cn(
-            "h-full w-full relative",
-            "flex-1 overflow-auto bg-background p-4",
-          )}
+          className="relative h-full w-full flex-1 overflow-auto bg-background p-4 outline-none"
         >
-          <div className="min-h-full">
-            <Outlet />
-          </div>
+          <Outlet />
         </main>
       </div>
     </div>
   );
 };
 
-export const AppShell = () => {
-  const { sidebarOpen, setSidebarOpen } = useApplicationContext();
+// The sidebar component saves its open state in this cookie.
+const isSidebarOpen = () => document.cookie.includes("sidebar_state=true");
 
-  return (
-    <div className="h-full w-full overflow-hidden">
-      <ErrorBoundary label="AppShell ErrorBoundary">
-        <SidebarProvider
-          className="w-full"
-          open={sidebarOpen}
-          onOpenChange={setSidebarOpen}
-          style={
-            {
-              "--sidebar-width": "10rem",
-            } as CSSProperties
-          }
-        >
-          <ShellLayout />
-        </SidebarProvider>
-      </ErrorBoundary>
-      <Toaster
-        className="Toaster-style"
-        position="top-right"
-        offset={{
-          top: 120,
-          right: 20,
-        }}
-      />
-    </div>
-  );
-};
+export const AppShell = () => (
+  <div className="h-full w-full overflow-hidden">
+    <SidebarProvider
+      defaultOpen={isSidebarOpen()}
+      style={{ "--sidebar-width": "10rem" } as CSSProperties}
+    >
+      <ShellLayout />
+    </SidebarProvider>
+    <Toaster position="top-right" offset={{ top: 64, right: 20 }} />
+  </div>
+);

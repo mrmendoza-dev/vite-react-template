@@ -1,6 +1,8 @@
 import { useParams } from "react-router-dom";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 export const DetailPage = () => {
+  usePageTitle("Detail");
   const { id } = useParams();
 
   return (
