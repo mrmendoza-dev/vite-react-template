@@ -15,6 +15,7 @@ A leaner base with safer defaults (December 2026). To bring an older project up 
 - **Example feature** in `src/features/examples`, with `unwrap()` for API errors.
 - **`AGENTS.md`** for Claude Code and Codex, and `src/config/site.ts` for the app's name.
 - **Removed**: the PWA, `framer-motion`, `ApplicationContext`, and components, hooks and helpers that nothing used. Every shadcn component stays.
+- **After removing the PWA**, copy `public/sw.js` too. Without it, browsers that opened the site before keep showing the old saved copy.
 
 ## v2.0.0
 
