@@ -1,77 +1,69 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, type ReactNode, use, useEffect, useState } from "react";
 
 type Theme = "dark" | "light" | "system";
-
-type ThemeProviderProps = {
-  children: React.ReactNode;
-  defaultTheme?: Theme;
-  storageKey?: string;
-};
-
-type ThemeProviderState = {
+type ThemeState = {
+  /** What the user picked. */
   theme: Theme;
+  /** What is on screen, with "system" resolved. */
+  resolvedTheme: "dark" | "light";
   setTheme: (theme: Theme) => void;
 };
 
-const ThemeProviderContext = createContext<ThemeProviderState | undefined>(
-  undefined,
-);
+// index.html reads the same key and default before first paint.
+const STORAGE_KEY = "theme";
+const DEFAULT_THEME: Theme = "dark";
 
-export function ThemeProvider({
-  children,
-  defaultTheme = "dark",
-  storageKey = "vite-ui-theme",
-}: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+const ThemeContext = createContext<ThemeState | null>(null);
+
+const readTheme = (): Theme => {
+  try {
+    return (localStorage.getItem(STORAGE_KEY) as Theme) ?? DEFAULT_THEME;
+  } catch {
+    return DEFAULT_THEME;
+  }
+};
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [theme, setTheme] = useState(readTheme);
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
+  const systemTheme = systemDark ? "dark" : "light";
+  const resolvedTheme = theme === "system" ? systemTheme : theme;
 
   useEffect(() => {
-    const root = window.document.documentElement;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => setSystemDark(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
-    const applyTheme = (next: Theme) => {
-      root.classList.remove("light", "dark");
-      const effectiveTheme =
-        next === "system" ? (mediaQuery.matches ? "dark" : "light") : next;
-      root.classList.add(effectiveTheme);
-    };
+  useEffect(() => {
+    const { classList } = document.documentElement;
+    classList.remove("light", "dark");
+    classList.add(resolvedTheme);
+  }, [resolvedTheme]);
 
-    // Keep "system" in sync when the OS preference changes.
-    const handleSystemThemeChange = () => {
-      if (theme === "system") {
-        applyTheme("system");
-      }
-    };
-
-    applyTheme(theme);
-    mediaQuery.addEventListener("change", handleSystemThemeChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleSystemThemeChange);
-    };
-  }, [theme]);
-
-  const value = {
-    theme,
-    setTheme: (next: Theme) => {
-      localStorage.setItem(storageKey, next);
-      setTheme(next);
-    },
+  const saveTheme = (next: Theme) => {
+    setTheme(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Storage is blocked. The choice lasts until the tab closes.
+    }
   };
 
   return (
-    <ThemeProviderContext.Provider value={value}>
+    <ThemeContext value={{ theme, resolvedTheme, setTheme: saveTheme }}>
       {children}
-    </ThemeProviderContext.Provider>
+    </ThemeContext>
   );
-}
+};
 
-export const useTheme = () => {
-  const context = useContext(ThemeProviderContext);
-
-  if (context === undefined)
+export const useTheme = (): ThemeState => {
+  const context = use(ThemeContext);
+  if (!context) {
     throw new Error("useTheme must be used within a ThemeProvider");
-
+  }
   return context;
 };

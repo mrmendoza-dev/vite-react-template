@@ -2,9 +2,22 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import { env } from "./server/env.ts";
+import { site } from "./src/config/site.ts";
+
+/** Fills in the %SITE_…% placeholders in index.html. */
+const siteHtml = {
+  name: "site-html",
+  transformIndexHtml: {
+    order: "pre" as const,
+    handler: (html: string) =>
+      html
+        .replaceAll("%SITE_NAME%", site.name)
+        .replaceAll("%SITE_DESCRIPTION%", site.description),
+  },
+};
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), siteHtml],
   test: {
     globals: true,
     environment: "jsdom",
