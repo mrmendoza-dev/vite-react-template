@@ -87,19 +87,19 @@ bun run preview
 
 ## Scripts
 
-| Script | Description |
-| ------ | ----------- |
-| `bun start` | Turbo: `dev` + `server` |
-| `bun run dev` | Vite dev server |
-| `bun run server` | Bun API with watch |
-| `bun run build` | `tsc` + `vite build` |
-| `bun run preview` | Preview production build |
-| `bun run test` | Vitest (excluding `*.bun.test.ts`) + Bun tests for SQLite / server |
-| `bun run lint` / `lint:fix` | Biome check / write |
-| `bun run format` | Biome format |
-| `bun run check` | `biome ci` |
-| `bun run ci` | Turbo: `lint`, `test`, `build` |
-| `bun run db:generate` / `db:push` / `db:studio` | Drizzle Kit |
+| Script                                          | Description                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `bun start`                                     | Turbo: `dev` + `server`                                            |
+| `bun run dev`                                   | Vite dev server                                                    |
+| `bun run server`                                | Bun API with watch                                                 |
+| `bun run build`                                 | `tsc` + `vite build`                                               |
+| `bun run preview`                               | Preview production build                                           |
+| `bun run test`                                  | Vitest (excluding `*.bun.test.ts`) + Bun tests for SQLite / server |
+| `bun run lint` / `lint:fix`                     | Biome check / write                                                |
+| `bun run format`                                | Biome format                                                       |
+| `bun run check`                                 | `biome ci`                                                         |
+| `bun run ci`                                    | Turbo: `lint`, `test`, `build`                                     |
+| `bun run db:generate` / `db:push` / `db:studio` | Drizzle Kit                                                        |
 
 ## Project structure
 
@@ -149,12 +149,12 @@ vite-react-template/
 
 ## Environment variables
 
-| Variable | Description | Required |
-| -------- | ----------- | -------- |
-| `SERVER_PORT` | API listen port | No (default `3030`) |
-| `PORT` | Fallback for API port (e.g. hosting) | No |
-| `VITE_API_URL` | API origin for the browser; if unset, use same-origin `/api` + Vite proxy | No |
-| `DATABASE_PATH` | SQLite file path | No (default `data/dev.db`) |
+| Variable        | Description                                                               | Required                   |
+| --------------- | ------------------------------------------------------------------------- | -------------------------- |
+| `SERVER_PORT`   | API listen port                                                           | No (default `3030`)        |
+| `PORT`          | Fallback for API port (e.g. hosting)                                      | No                         |
+| `VITE_API_URL`  | API origin for the browser; if unset, use same-origin `/api` + Vite proxy | No                         |
+| `DATABASE_PATH` | SQLite file path                                                          | No (default `data/dev.db`) |
 
 ## Tech stack
 

@@ -1,6 +1,5 @@
-
-
 # README Changelog
+
 Log of major changes to integrate into previous projects building with this template
 
 ## v2.0.0
@@ -30,11 +29,11 @@ Incremental polish on the v2 stack: data layer and client state are exercised en
 - **TanStack Query** — Home (and future pages) use shared `QueryClient` + `useQuery` against Eden (`api.api.health`, `api.api.examples`) for live server-backed UI.
 - **Routing** — `createBrowserRouter` / `RouterProvider` with `src/Router.tsx`, `export const appRoutes` for tests, `src/layouts/AppShell.tsx` + `<Outlet />`, route-level `lazy` for secondary pages, and `errorElement` for branch errors; Vite dev proxy for `/api` with `SERVER_PORT` / optional `VITE_API_URL` (no hardcoded API port in the client).
 
-
 ## v1.1.0
+
 - Added README-Changelog.md
 - Added boilerplate/
-    - In Progress
+  - In Progress
 - Added tests/ for testing with Vitest
 
 ## v1.0.0

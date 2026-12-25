@@ -61,7 +61,7 @@ export default defineConfig(({ mode }) => {
       exclude: ["node_modules", "dist", "**/*.bun.test.ts"],
     },
     server: {
-      host: true,
+      // Listens on this machine only. Use `bun run dev:host` to test from a phone.
       port: 3000,
       proxy: {
         "/api": {
@@ -69,8 +69,6 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
         },
       },
-      // Security: Restrict allowed hosts to your specific workflow
-      allowedHosts: [".ngrok-free.app", "localhost", "127.0.0.1"],
       // 2026 Feature: Forward browser logs to your terminal
       forwardConsole: true,
     },

@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["CORS_ORIGIN", "DATABASE_PATH", "HOST", "PORT", "SERVER_PORT"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -18,9 +19,21 @@
     "test": {
       "outputs": []
     },
-    "dev": { "cache": false, "persistent": true },
-    "server": { "cache": false, "persistent": true },
-    "preview": { "cache": false, "persistent": true },
-    "start": { "cache": false, "persistent": true }
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "server": {
+      "cache": false,
+      "persistent": true
+    },
+    "preview": {
+      "cache": false,
+      "persistent": true
+    },
+    "start": {
+      "cache": false,
+      "persistent": true
+    }
   }
 }

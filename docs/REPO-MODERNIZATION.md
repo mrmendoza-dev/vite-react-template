@@ -8,30 +8,30 @@ This document describes the **shift in paradigms** for this template: from a Nod
 
 ## What we moved away from (legacy)
 
-| Concern | Old pattern |
-| --- | --- |
-| Runtime & installs | Node as the default runtime; npm-centric config (e.g. npm-only flags in `.npmrc`). |
-| Frontend | React 18–style assumptions; older bundler ergonomics; heavier Tailwind v3 + big `tailwind.config` workflows. |
-| UI primitives | Radix as the default headless layer behind shadcn-style components. |
-| API & data | Express-style Node servers, hand-rolled JS entrypoints, and ad hoc SQL or no migration story. |
-| Frontend data | `useEffect` + `fetch` for server state, or ad hoc caching. |
-| Quality | Split ESLint + Prettier (and plugins) for lint vs format. |
-| Multi-task dev | Shell glue or **concurrently**-style “run two processes” without a real task graph or cache. |
+| Concern            | Old pattern                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Runtime & installs | Node as the default runtime; npm-centric config (e.g. npm-only flags in `.npmrc`).                           |
+| Frontend           | React 18–style assumptions; older bundler ergonomics; heavier Tailwind v3 + big `tailwind.config` workflows. |
+| UI primitives      | Radix as the default headless layer behind shadcn-style components.                                          |
+| API & data         | Express-style Node servers, hand-rolled JS entrypoints, and ad hoc SQL or no migration story.                |
+| Frontend data      | `useEffect` + `fetch` for server state, or ad hoc caching.                                                   |
+| Quality            | Split ESLint + Prettier (and plugins) for lint vs format.                                                    |
+| Multi-task dev     | Shell glue or **concurrently**-style “run two processes” without a real task graph or cache.                 |
 
 ---
 
 ## What we standardized on (current)
 
-| Concern | New pattern |
-| --- | --- |
-| Runtime & installs | **Bun 1.3+** as package manager and runtime: fast startup, native TS/JSX, `packageManager` pinned in `package.json`. |
-| Frontend | **React 19** + **Vite 8** (Rolldown-era bundling, fast HMR, `ref` as a normal prop where applicable). |
-| Styling | **Tailwind v4** via Vite plugin: CSS-first `@import "tailwindcss"`, `@theme` / variables, optional `tailwindDirectives` in Biome—no mandatory fat Tailwind config file. |
-| UI primitives | **Base UI** under the hood for shadcn “base-nova” style components (`@base-ui/react`). |
-| API & data | **Elysia** on Bun: composable app (`server/app.ts`), typed `App` export, CORS, routes as modules—**not** Express. **Eden** (`@elysiajs/eden` Treaty client in `src/lib/api-client.ts`) uses that type for end-to-end calls (`VITE_API_URL`). **Drizzle ORM** with **Bun `bun:sqlite`**: schema in `server/db/schema.ts`, migrations in `server/db/migrations/`, `drizzle.config.ts` at repo root; default file DB under `data/dev.db` (override with `DATABASE_PATH`). |
-| Frontend data | **TanStack Query** (`@tanstack/react-query`): shared `QueryClient` in `src/lib/query-client.ts`, `QueryClientProvider` in `src/contexts/Providers.tsx`—use for server state, cache, and request lifecycle (Eden/fetch in `queryFn`). |
-| Quality | **Biome** single toolchain: `biome check`, `biome ci`, import organize, React rules domain. |
-| CI / orchestration | **Turborepo** for `lint` / `test` / `build` (and parallel dev + server): cache, task graph, prefixed logs—**no** leftover concurrently dependency. |
+| Concern            | New pattern                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime & installs | **Bun 1.3+** as package manager and runtime: fast startup, native TS/JSX, `packageManager` pinned in `package.json`.                                                                                                                                                                                                                                                                                                                                                   |
+| Frontend           | **React 19** + **Vite 8** (Rolldown-era bundling, fast HMR, `ref` as a normal prop where applicable).                                                                                                                                                                                                                                                                                                                                                                  |
+| Styling            | **Tailwind v4** via Vite plugin: CSS-first `@import "tailwindcss"`, `@theme` / variables, optional `tailwindDirectives` in Biome—no mandatory fat Tailwind config file.                                                                                                                                                                                                                                                                                                |
+| UI primitives      | **Base UI** under the hood for shadcn “base-nova” style components (`@base-ui/react`).                                                                                                                                                                                                                                                                                                                                                                                 |
+| API & data         | **Elysia** on Bun: composable app (`server/app.ts`), typed `App` export, CORS, routes as modules—**not** Express. **Eden** (`@elysiajs/eden` Treaty client in `src/lib/api-client.ts`) uses that type for end-to-end calls (`VITE_API_URL`). **Drizzle ORM** with **Bun `bun:sqlite`**: schema in `server/db/schema.ts`, migrations in `server/db/migrations/`, `drizzle.config.ts` at repo root; default file DB under `data/dev.db` (override with `DATABASE_PATH`). |
+| Frontend data      | **TanStack Query** (`@tanstack/react-query`): shared `QueryClient` in `src/lib/query-client.ts`, `QueryClientProvider` in `src/contexts/Providers.tsx`—use for server state, cache, and request lifecycle (Eden/fetch in `queryFn`).                                                                                                                                                                                                                                   |
+| Quality            | **Biome** single toolchain: `biome check`, `biome ci`, import organize, React rules domain.                                                                                                                                                                                                                                                                                                                                                                            |
+| CI / orchestration | **Turborepo** for `lint` / `test` / `build` (and parallel dev + server): cache, task graph, prefixed logs—**no** leftover concurrently dependency.                                                                                                                                                                                                                                                                                                                     |
 
 ---
 
