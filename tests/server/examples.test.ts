@@ -1,30 +1,34 @@
-import { afterAll, beforeAll, describe, expect, it } from "bun:test";
+import { afterEach, beforeEach, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
-import type { App } from "../../server/app";
 import { createApp } from "../../server/app";
-import { closeDb, getDb, initDb } from "../../server/db";
-import { examples } from "../../server/db/schema";
+import { closeDb, initDb } from "../../server/db";
 
-describe("Drizzle + /api/examples", () => {
-  beforeAll(() => {
-    initDb(":memory:");
-  });
+// The same typed client the site uses, calling the app without a network.
+const { api } = treaty(createApp());
 
-  afterAll(() => {
-    closeDb();
-  });
+beforeEach(() => initDb(":memory:"));
+afterEach(closeDb);
 
-  it("returns rows from the examples table via Elysia", async () => {
-    const app = createApp();
-    await getDb().insert(examples).values({ label: "demo" });
+it("adds, lists and deletes an example", async () => {
+  const added = await api.examples.post({ label: "First" });
+  expect(added.status).toBe(201);
+  expect(added.data).toEqual({ id: 1, label: "First" });
 
-    const client = treaty<App>("http://db.test", {
-      fetcher: ((input: RequestInfo, init?: RequestInit) =>
-        app.handle(new Request(input, init))) as unknown as typeof fetch,
-    });
+  await api.examples.post({ label: "Second" });
+  const list = await api.examples.get();
+  expect(list.data?.map(({ label }) => label)).toEqual(["Second", "First"]);
 
-    const res = await client.api.examples.get();
-    expect(res.error).toBeNull();
-    expect(res.data).toEqual([{ id: 1, label: "demo" }]);
-  });
+  await api.examples({ id: 1 }).delete();
+  expect((await api.examples.get()).data).toEqual([{ id: 2, label: "Second" }]);
+});
+
+it("rejects a blank label", async () => {
+  const { status } = await api.examples.post({ label: "   " });
+  expect(status).toBe(422);
+});
+
+it("reports an example that doesn't exist", async () => {
+  const { status, error } = await api.examples({ id: 99 }).delete();
+  expect(status).toBe(404);
+  expect(error?.value).toEqual({ message: "Example not found" });
 });

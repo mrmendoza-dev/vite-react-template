@@ -3,7 +3,6 @@ import { reloadStalePage } from "@/lib/reload-stale-page";
 
 afterEach(() => {
   sessionStorage.clear();
-  vi.unstubAllGlobals();
 });
 
 it("reloads once, then lets the error screen show", () => {
