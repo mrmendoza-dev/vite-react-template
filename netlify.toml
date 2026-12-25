@@ -1,0 +1,27 @@
+[build]
+command = "bun run build"
+publish = "dist"
+
+[build.environment]
+BUN_VERSION = "1.4.5" # Keep in step with "packageManager" in package.json
+
+# The API runs on its own host. To put it behind the same origin (no CORS, no
+# VITE_API_URL), use: to = "https://api.example.com/api/:splat", status = 200
+[[redirects]]
+from = "/api/*"
+to = "/index.html"
+status = 404
+
+# Client-side routes. This one stays last.
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
