@@ -1,12 +1,9 @@
-import { afterEach, describe, expect, it, spyOn } from "bun:test";
+import { describe, expect, it, spyOn } from "bun:test";
 import { createApp } from "../../server/app";
-import { closeDb } from "../../server/db";
 import { parsePort } from "../../server/env";
 
 const request = (path: string, init?: RequestInit) =>
   createApp().handle(new Request(`http://localhost${path}`, init));
-
-afterEach(closeDb);
 
 describe("API defaults", () => {
   it("reports health", async () => {
@@ -30,8 +27,10 @@ describe("API defaults", () => {
 
   it("hides internal errors from the client", async () => {
     const log = spyOn(console, "error").mockImplementation(() => {});
-    closeDb(); // Any route that needs the database now throws.
-    const res = await request("/api/examples");
+    const app = createApp().get("/crash", () => {
+      throw new Error("secret detail");
+    });
+    const res = await app.handle(new Request("http://localhost/crash"));
     expect(res.status).toBe(500);
     expect(await res.json()).toEqual({ message: "Internal server error" });
     expect(log).toHaveBeenCalled();
