@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { DevErrorTriggers } from "@/components/dev/DevErrorTriggers";
 import { api, hasExplicitApiOrigin } from "@/lib/api-client";
 
 const pollEvery5sUnlessError = (query: {
@@ -56,8 +55,6 @@ export const HomePage = () => {
           Vite + Bun + React 19 + Tailwind v4
         </p>
       </header>
-
-      {import.meta.env.DEV ? <DevErrorTriggers /> : null}
 
       <section
         className="rounded-xl border bg-card text-card-foreground shadow p-6 space-y-4"

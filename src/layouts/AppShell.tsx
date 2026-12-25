@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { Outlet } from "react-router-dom";
 import { Toaster } from "sonner";
-import { ErrorBoundary } from "@/components/feedback/ErrorBoundary";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { Navbar } from "@/components/layout/Navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -38,20 +37,18 @@ export const AppShell = () => {
 
   return (
     <div className="h-full w-full overflow-hidden">
-      <ErrorBoundary label="AppShell ErrorBoundary">
-        <SidebarProvider
-          className="w-full"
-          open={sidebarOpen}
-          onOpenChange={setSidebarOpen}
-          style={
-            {
-              "--sidebar-width": "10rem",
-            } as CSSProperties
-          }
-        >
-          <ShellLayout />
-        </SidebarProvider>
-      </ErrorBoundary>
+      <SidebarProvider
+        className="w-full"
+        open={sidebarOpen}
+        onOpenChange={setSidebarOpen}
+        style={
+          {
+            "--sidebar-width": "10rem",
+          } as CSSProperties
+        }
+      >
+        <ShellLayout />
+      </SidebarProvider>
       <Toaster
         className="Toaster-style"
         position="top-right"

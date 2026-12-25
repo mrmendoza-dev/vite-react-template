@@ -1,19 +1,41 @@
 import { createBrowserRouter, type RouteObject } from "react-router-dom";
+import { Spinner } from "@/components/ui/spinner";
 import { AppShell } from "@/layouts/AppShell";
 import { HomePage } from "@/pages/HomePage";
-import { RouteErrorPage } from "@/pages/RouteErrorPage";
+import { NotFoundPage, RouteErrorPage } from "@/pages/RouteErrorPage";
 
-const devOnlyRoutes: RouteObject[] = import.meta.env.DEV
-  ? [
-      {
-        path: "dev/error-boom",
-        lazy: async () => {
-          const { DevErrorBoom } = await import("@/pages/DevErrorBoom");
-          return { Component: DevErrorBoom };
-        },
-      },
-    ]
-  : [];
+const pages: RouteObject[] = [
+  { index: true, element: <HomePage /> },
+  {
+    path: "chat",
+    lazy: async () => ({
+      Component: (await import("@/pages/ChatPage")).ChatPage,
+    }),
+  },
+  {
+    path: "detail/:id",
+    lazy: async () => ({
+      Component: (await import("@/pages/DetailPage")).DetailPage,
+    }),
+  },
+  {
+    path: "profile",
+    lazy: async () => ({
+      Component: (await import("@/pages/ProfilePage")).ProfilePage,
+    }),
+  },
+  { path: "*", element: <NotFoundPage /> },
+];
+
+// Visit /dev/error-boom in development to see the page error screen.
+if (import.meta.env.DEV) {
+  pages.push({
+    path: "dev/error-boom",
+    lazy: async () => ({
+      Component: (await import("@/pages/DevErrorBoom")).DevErrorBoom,
+    }),
+  });
+}
 
 export const appRoutes: RouteObject[] = [
   {
@@ -21,31 +43,11 @@ export const appRoutes: RouteObject[] = [
     element: <AppShell />,
     errorElement: <RouteErrorPage />,
     children: [
-      ...devOnlyRoutes,
       {
-        index: true,
-        element: <HomePage />,
-      },
-      {
-        path: "chat",
-        lazy: async () => {
-          const { ChatPage } = await import("@/pages/ChatPage");
-          return { Component: ChatPage };
-        },
-      },
-      {
-        path: "detail/:id",
-        lazy: async () => {
-          const { DetailPage } = await import("@/pages/DetailPage");
-          return { Component: DetailPage };
-        },
-      },
-      {
-        path: "profile",
-        lazy: async () => {
-          const { ProfilePage } = await import("@/pages/ProfilePage");
-          return { Component: ProfilePage };
-        },
+        // Inside the shell, so navigation survives a page that crashes.
+        errorElement: <RouteErrorPage />,
+        hydrateFallbackElement: <Spinner className="mx-auto mt-24 size-6" />,
+        children: pages,
       },
     ],
   },
