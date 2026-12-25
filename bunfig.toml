@@ -1,5 +1,3 @@
 [test]
-preload = [
-  "./tests/bun-test-preload-dom.ts",
-  "./tests/bun-test-preload-testing-library.ts",
-]
+# Component tests run in Vitest. See "test" in package.json.
+root = "./tests/server"

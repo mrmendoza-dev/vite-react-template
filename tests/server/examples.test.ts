@@ -2,13 +2,12 @@ import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { treaty } from "@elysiajs/eden";
 import type { App } from "../../server/app";
 import { createApp } from "../../server/app";
-import { closeDb, getDb, initDb, runMigrations } from "../../server/db";
+import { closeDb, getDb, initDb } from "../../server/db";
 import { examples } from "../../server/db/schema";
 
 describe("Drizzle + /api/examples", () => {
   beforeAll(() => {
     initDb(":memory:");
-    runMigrations();
   });
 
   afterAll(() => {

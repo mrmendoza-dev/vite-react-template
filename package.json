@@ -9,7 +9,7 @@
     "dev:host": "bun run --bun vite --host",
     "server": "bun --watch server/index.ts",
     "build": "bun run --bun tsc && bun run --bun vite build",
-    "test": "bun run --bun vitest && bun test ./tests/**/*.bun.test.ts",
+    "test": "bun run --bun vitest run && bun test",
     "preview": "bun run --bun vite preview",
     "ci": "turbo run lint test build",
     "start": "turbo run dev server",

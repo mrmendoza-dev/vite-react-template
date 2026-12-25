@@ -1,21 +1,16 @@
 import { createApp } from "./app";
-import { closeDb, initDb, runMigrations } from "./db";
-import { getServerPort } from "./env";
+import { closeDb, initDb } from "./db";
+import { env } from "./env";
 
 initDb();
-runMigrations();
 
-const port = getServerPort();
-const app = createApp();
+const app = createApp().listen({ hostname: env.host, port: env.port });
+console.log(`API ready at http://${env.host}:${env.port}/api/health`);
 
-app.listen({ hostname: "0.0.0.0", port });
-
-const shutdown = () => {
+const shutdown = async () => {
+  await app.stop();
   closeDb();
   process.exit(0);
 };
 process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
-
-console.log(`API → http://localhost:${port}/api`);
-console.log(`Health → http://localhost:${port}/api/health`);
